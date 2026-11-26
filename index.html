@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deep Flight - الشخصيات والحركة</title>
+<link rel="stylesheet" href="style.css">
+<script src="worlds/list.js"></script>
+</head>
+<body class="m air noground">
+<div id="hud"><span id="sp">0 م/ث</span><span id="dp">فراغ لا نهائي</span></div>
+<div id="hint">العصا اليسرى: تحرّك · اسحب الشاشة لتدوير الكاميرا · لمستان = تمركز خلف الشخصية<br>«تسارع» يثبّت السرعة العالية · «اندفاع» يظهر بعد أول تسارع ويبقى مستمراً حتى تضغطه ثانية</div>
+<div id="sl"></div><div id="fl"></div>
+<div id="stick"><div id="knob"></div></div>
+<button id="boost">تسارع</button><button id="jump">قفز</button><button id="surge">اندفاع</button>
+<button id="mode">جو</button><button id="camb">منظور: ثالث</button><button id="cmb">قتال</button><button id="mbtn">📜</button>
+<div id="onInd"></div><button id="qmBtn" aria-label="رسائل سريعة">💬 رسائل</button><div id="qmList"></div>
+<div id="menu">
+<div class="pg on" id="pgM"><h1>📜 القائمة</h1>
+<button class="big" data-pg="pgC">🧍 اختيار الشخصية</button>
+<button class="big" data-pg="pgW">🌍 العالم: <span id="wcur">فراغ</span></button>
+<button class="big" data-pg="pgO">🌐 اللعب الأونلاين <span id="ocur"></span></button>
+<button class="big" data-pg="pgS">⚙️ الإعدادات</button></div>
+<div class="pg" id="pgC"><div class="hd"><button class="back" data-pg="pgM">→ رجوع</button><h1>اختيار الشخصية</h1></div>
+<div class="cards"><button class="card sel" data-i="0">الدرع الأصلي</button><button class="card" data-i="1">الدرع الحديدي</button></div>
+<div class="lbl">المظهر</div><div class="skins" id="skins"></div></div>
+<div class="pg" id="pgW"><div class="hd"><button class="back" data-pg="pgM">→ رجوع</button><h1>اختيار العالم</h1></div>
+<div id="wlist"></div>
+<div class="lbl">ملف عالم آخر (اسم الملف أو مساره)</div>
+<div class="row"><input id="wfile" placeholder="world-name.js" autocomplete="off" spellcheck="false"><button id="wgo">تحميل</button></div></div>
+<div class="pg" id="pgS"><div class="hd"><button class="back" data-pg="pgM">→ رجوع</button><h1>الإعدادات</h1></div><div id="setBody">
+<div class="grp">🎯 الحساسية</div>
+<div class="cards"><button class="sc" data-s=".7">بطيئة</button><button class="sc sel" data-s="1.1">متوسطة</button><button class="sc" data-s="1.8">سريعة</button></div>
+<label class="row"><span>حساسية الكاميرا</span><input type="range" id="sSens" min=".3" max="2.5" step=".05"><b id="vSens"></b></label>
+<label class="row"><span>حساسية التوجيه (العصا)</span><input type="range" id="sStk" min=".5" max="1.5" step=".05"><b id="vStk"></b></label>
+<button class="tg" id="tInv"></button>
+<div class="grp">🕹️ أزرار الشاشة</div>
+<button class="big2" id="bEdit">✋ تحريك الأزرار وتغيير أحجامها</button>
+<label class="row"><span>حجم كل الأزرار</span><input type="range" id="sGlb" min=".6" max="1.5" step=".05"><b id="vGlb"></b></label>
+<div class="grp">🎮 اللعب</div>
+<button class="tg" id="tShake"></button>
+<button class="tg" id="tDummy"></button>
+<div class="grp">🖥️ الأداء</div>
+<div class="cards"><button class="qb" data-q="0">جودة منخفضة</button><button class="qb" data-q="1">متوسطة</button><button class="qb" data-q="2">عالية</button></div>
+<button class="big2" id="bReset">↺ إعادة ضبط كل الإعدادات</button>
+</div></div>
+<div class="pg" id="pgO"><div class="hd"><button class="back" data-pg="pgM">→ رجوع</button><h1>🌐 اللعب الأونلاين</h1></div>
+<div class="lbl">رمز الغرفة (إنجليزي/أرقام) — شاركه مع أصدقائك ليدخلوا نفس الغرفة</div>
+<div class="row"><input id="oRoom" maxlength="12" autocomplete="off" spellcheck="false"><button id="oGo">اتصال</button></div>
+<div class="lbl" id="oSt"></div>
+<button class="big" id="oJoin" style="display:none">🧲 الانضمام إلى المجموعة</button>
+<div id="oList" class="lbl"></div>
+<button class="big" id="oInd"></button>
+<div class="lbl" id="abSt"></div></div>
+<button id="go">ابدأ</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="core.js"></script>
+<script src="modules/trail.js"></script>
+<script src="modules/speedfx.js"></script>
+<script src="modules/messages.js"></script>
+<script src="modules/online.js"></script>
+<script src="modules/tactics.js"></script>
+</body>
+</html>
